@@ -1,0 +1,23 @@
+{
+  "name": "local-ai-studio",
+  "version": "1.0.0",
+  "description": "High-performance offline local LLM studio powered by Ollama with modern blonde UI theme",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "ollama",
+    "local-ai",
+    "offline-llm",
+    "mistral",
+    "qwen",
+    "ornith"
+  ],
+  "dependencies": {
+    "lucide-react": "^0.453.0"
+  },
+  "author": "Antigravity AI",
+  "license": "MIT"
+}

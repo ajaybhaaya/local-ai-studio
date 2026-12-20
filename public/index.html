@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Local AI Host - High-performance offline LLM web interface powered by Ollama. Complete privacy, lightning fast streaming, sources citations, and luxurious clean interface.">
+  <title>Local AI Host • Offline Intelligence Studio</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Outfit, JetBrains Mono, Cinzel, Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Main Desktop App Frame -->
+  <div class="app-viewport">
+    <div class="app-window" id="app-window">
+
+      <!-- ==================== LEFT SLIM DOCK ==================== -->
+      <aside class="left-dock" id="left-dock" aria-label="Main Navigation">
+        <!-- Top Iris / Sun Logo -->
+        <div class="dock-top">
+          <button class="dock-logo-btn" id="dock-home-btn" title="Local AI Host Home" aria-label="Home">
+            <svg class="iris-logo-icon" viewBox="0 0 32 32" fill="none">
+              <defs>
+                <linearGradient id="royalGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F2D794"/>
+                  <stop offset="50%" stop-color="#C5A059"/>
+                  <stop offset="100%" stop-color="#8C6622"/>
+                </linearGradient>
+              </defs>
+              <circle cx="16" cy="16" r="14" fill="#241E17" stroke="url(#royalGoldGrad)" stroke-width="1.5"/>
+              <circle cx="16" cy="16" r="3.5" fill="url(#royalGoldGrad)"/>
+              <!-- Radiating Iris Rays -->
+              <path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M7.5 24.5l2.8-2.8M21.7 10.3l2.8-2.8" stroke="url(#royalGoldGrad)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Primary Dock Navigation Icons -->
+        <nav class="dock-nav" aria-label="Primary Navigation">
+          <button class="dock-btn active spring-btn" id="nav-home" title="Home Page" aria-label="Home">
+            <span class="active-dock-pill"></span>
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </button>
+
+          <button class="dock-btn spring-btn" id="nav-chat" title="Active Chat Thread" aria-label="Chat Thread">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </button>
+
+          <button class="dock-btn spring-btn" id="nav-history" title="Chat History" aria-label="Chat History">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </button>
+
+          <button class="dock-btn spring-btn" id="nav-models" title="Local & Online AI Models Library" aria-label="Models Library">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 15h.01M16 15h.01"/></svg>
+          </button>
+
+          <button class="dock-btn spring-btn" id="nav-collections" title="Collections & Knowledge Documents" aria-label="Collections">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </button>
+
+          <button class="dock-btn spring-btn" id="nav-share-hub" title="Export & Share Hub" aria-label="Export and Share Hub">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+
+          <button class="dock-btn spring-btn" id="nav-ram-monitor" title="Laptop RAM & VRAM Performance Guard HUD" aria-label="RAM Performance HUD">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <span class="dock-ram-badge" id="dock-ram-badge">68%</span>
+          </button>
+        </nav>
+
+        <!-- Bottom Dock Actions & User Profile -->
+        <div class="dock-bottom">
+          <button class="dock-btn spring-btn" id="nav-network" title="Ollama Host Connection Status" aria-label="Network Status">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+            <span class="dock-status-dot online" id="dock-status-dot"></span>
+          </button>
+
+          <button class="dock-btn spring-btn" id="nav-settings" title="System Settings & Studio Preferences" aria-label="Settings">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+
+          <!-- User Avatar Profile (Click to change picture) -->
+          <div class="dock-avatar-wrap" id="user-avatar-wrap" title="Ajay • Click to change profile picture" tabindex="0" role="button">
+            <img src="avatar.jpg" alt="Ajay Profile" class="dock-avatar-img" id="dock-avatar-img">
+            <span class="avatar-edit-badge" title="Change Photo">📷</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ==================== MAIN WORKSPACE AREA ==================== -->
+      <div class="workspace-area">
+
+        <!-- ==================== TOP NAVIGATION HEADER ==================== -->
+        <header class="top-nav-header" id="top-nav-header">
+          <!-- Left Header Controls -->
+          <div class="header-left">
+            <!-- Theme Toggle Switch Button (Light / Dark) -->
+            <button class="theme-toggle-nav-btn spring-btn" id="header-theme-toggle-btn" aria-label="Toggle Dark Mode" title="Toggle Theme (Light / Dark)">
+              <span class="theme-icon sun-icon">☀️</span>
+              <span class="theme-icon moon-icon" style="display: none;">🌙</span>
+            </button>
+
+            <!-- AI Engine Mode Switcher (Local Ollama ⇄ Cloud OpenRouter API) -->
+            <div class="engine-switch-segmented" id="engine-switch-segmented" role="radiogroup" aria-label="AI Engine Mode">
+              <button class="engine-segment-btn" id="engine-btn-local" data-engine="local" title="Local Mode: Only display and execute models installed locally on your machine via Ollama">
+                <span class="engine-icon">💻</span>
+                <span class="engine-label">Local</span>
+              </button>
+              <button class="engine-segment-btn active" id="engine-btn-api" data-engine="api" title="API Mode: High-speed cloud models powered by OpenRouter API">
+                <span class="engine-icon">☁️</span>
+                <span class="engine-label">API</span>
+                <span class="engine-badge-tag">Cloud</span>
+              </button>
+            </div>
+
+            <!-- Model Selector Dropdown Pill -->
+            <div class="dropdown-wrapper" id="model-dropdown-wrapper">
+              <button class="pill-select-btn spring-btn" id="model-picker-btn" aria-haspopup="listbox" aria-expanded="false" title="Switch AI Model">
+                <span class="pill-sparkle">✨</span>
+                <span class="pill-label" id="current-model-display">DeepSeek V3.2</span>
+                <span class="dashboard-model-meta-badge" id="dashboard-model-meta-badge">671B MoE • 64k</span>
+                <svg class="chevron-svg" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+
+              <!-- Model Selector Menu -->
+              <div class="dropdown-menu model-menu" id="model-menu" role="listbox">
+                <div class="menu-header">
+                  <span id="model-menu-title">SELECT AI MODEL</span>
+                  <button class="text-refresh-btn" id="refresh-models-btn" title="Rescan models library">
+                    <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                    Refresh
+                  </button>
+                </div>
+                <div class="menu-engine-tabs" role="tablist">
+                  <button class="menu-tab-btn" id="menu-tab-local" data-engine="local" role="tab" aria-selected="false" title="Show only models installed on your machine">
+                    💻 Local Models
+                  </button>
+                  <button class="menu-tab-btn active" id="menu-tab-api" data-engine="api" role="tab" aria-selected="true" title="Show fast cloud models via OpenRouter">
+                    ☁️ Cloud API
+                  </button>
+                </div>
+                <div class="menu-wallet-strip" id="menu-wallet-strip">
+                  <span class="menu-wallet-label">💳 OpenRouter Wallet:</span>
+                  <span class="menu-wallet-val" id="menu-wallet-val">$0.0019 used</span>
+                  <span class="menu-wallet-limit" id="menu-wallet-limit">/ $50.00 limit</span>
+                </div>
+                <div class="models-scroll-list" id="models-scroll-list">
+                  <!-- Dynamically populated -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Faster Whisper Status Pill -->
+            <div class="faster-whisper-nav-pill" id="header-whisper-pill" title="Faster Whisper (Offline int8 CPU) Active & Ready • Click to Speak">
+              <span class="whisper-live-dot"></span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              <span class="whisper-nav-label">Faster Whisper</span>
+              <span class="whisper-nav-tag">Offline</span>
+            </div>
+
+            <!-- Tone / Persona Selector Dropdown Pill -->
+            <div class="dropdown-wrapper" id="tone-dropdown-wrapper">
+              <button class="pill-select-btn spring-btn" id="tone-picker-btn" aria-haspopup="listbox" aria-expanded="false" title="Select Response Tone / Persona">
+                <span class="pill-label" id="current-tone-display">Casual</span>
+                <svg class="chevron-svg" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+
+              <!-- Tone Menu -->
+              <div class="dropdown-menu tone-menu" id="tone-menu" role="listbox">
+                <button class="menu-item active" data-tone="Casual" role="option">
+                  <strong>Casual</strong>
+                  <small>Friendly, natural and conversational</small>
+                </button>
+                <button class="menu-item" data-tone="Smart Assistant" role="option">
+                  <strong>Smart Assistant</strong>
+                  <small>Analytical, precise, well-structured</small>
+                </button>
+                <button class="menu-item" data-tone="Senior Architect" role="option">
+                  <strong>Senior Architect</strong>
+                  <small>Technical, code-first & algorithmic</small>
+                </button>
+                <button class="menu-item" data-tone="Ultra Concise" role="option">
+                  <strong>Ultra Concise</strong>
+                  <small>Brevity-first, bullet points without fluff</small>
+                </button>
+                <button class="menu-item" data-tone="Creative Writer" role="option">
+                  <strong>Creative Writer</strong>
+                  <small>Imaginative, vivid and storytelling</small>
+                </button>
+              </div>
+            </div>
+
+            <!-- Dual Mode Architecture Switcher (Chat Mode ⇄ Work Mode) -->
+            <div class="mode-switch-segmented" id="mode-switch-segmented" role="radiogroup" aria-label="Operating Mode">
+              <button class="mode-segment-btn active" id="mode-btn-chat" data-mode="chat" title="Chat Mode: Brainstorming, general coding and conversational reasoning">
+                <span class="mode-icon">💬</span>
+                <span class="mode-label">Chat Mode</span>
+              </button>
+              <button class="mode-segment-btn" id="mode-btn-work" data-mode="work" title="Work Mode: OS Desktop Automation (pyautogui & pywinauto)">
+                <span class="mode-icon">⚡</span>
+                <span class="mode-label">Work Mode</span>
+                <span class="mode-pulse-indicator" title="Automation Engine Ready"></span>
+              </button>
+            </div>
+
+            <!-- Host Status Dot -->
+            <div class="host-status-dot-wrap" id="host-status-indicator" title="Local Ollama Server Online (127.0.0.1:11434)">
+              <span class="pulse-indicator"></span>
+              <span class="host-status-name" id="host-status-name">Online</span>
+            </div>
+          </div>
+
+          <!-- Center Breadcrumbs / Collection Title -->
+          <div class="header-center">
+            <div class="breadcrumb-strip" id="breadcrumb-strip">
+              <span class="collection-prefix" id="breadcrumb-collection-btn" title="Open Collections">+ Collection</span>
+              <span class="breadcrumb-slash">/</span>
+              <span class="thread-name-title" id="header-thread-title">New Thread</span>
+            </div>
+          </div>
+
+          <!-- Right Action Controls -->
+          <div class="header-right">
+            <!-- OpenRouter API Wallet & Credits HUD Pill -->
+            <div class="wallet-credits-pill" id="wallet-credits-pill" title="OpenRouter Account Balance & Credits Used. Click to refresh.">
+              <span class="wallet-icon">💳</span>
+              <div class="wallet-text-group">
+                <span class="wallet-label">Used:</span>
+                <span class="wallet-amount" id="wallet-credits-display">$0.0019 / $50.00</span>
+              </div>
+              <button class="wallet-refresh-btn" id="wallet-refresh-btn" title="Refresh wallet balance" aria-label="Refresh balance">
+                <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              </button>
+            </div>
+
+            <button class="header-ghost-btn spring-btn" id="search-thread-btn" title="Search messages in thread">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>Search thread</span>
+            </button>
+
+            <button class="header-ghost-btn spring-btn" id="invite-share-btn" title="Invite & Share Workspace on Local Network">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+              <span>Invite</span>
+            </button>
+
+            <!-- Black Pill Button "+ New Thread" -->
+            <button class="black-new-thread-btn spring-btn" id="new-thread-btn" title="Start a fresh conversation">
+              <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>New Thread</span>
+            </button>
+
+            <!-- Eject Active Model RAM Button -->
+            <button class="eject-ram-nav-btn spring-btn" id="eject-ram-btn" title="Shut down active model and free its RAM immediately">
+              ⏻ Eject RAM
+            </button>
+          </div>
+        </header>
+
+        <!-- ==================== MAIN CHAT STAGE & RIGHT SIDEBAR ==================== -->
+        <div class="stage-container">
+          
+          <!-- Central Chat Column -->
+          <main class="chat-column" id="chat-column">
+
+            <!-- VIEW 1: WELCOME / HOME SCREEN (Shown on initial load or clicking Home) -->
+            <section class="welcome-screen" id="welcome-screen">
+              <div class="welcome-center-box">
+                <!-- Glowing Floating 3D Animated Thinking Orb -->
+                <div class="orb-container" id="orb-container">
+                  <div class="orb-glow-backdrop"></div>
+                  <svg id="ai-orb-svg" class="ai-orb-svg" width="124" height="124" viewBox="0 0 124 124" fill="currentColor" role="img" aria-label="Local AI Thinking Orb"></svg>
+                </div>
+
+                <!-- Greeting Headlines (Dynamic Name: Ajay) -->
+                <div class="greeting-text-wrap">
+                  <div class="royal-emblem-badge"><span class="royal-crown">👑</span> SOVEREIGN LOCAL INTELLIGENCE</div>
+                  <h1 class="greeting-title" id="greeting-title">Good Afternoon, Ajay</h1>
+                  <h2 class="greeting-subtitle">What's on <span class="purple-gradient-text">your mind?</span></h2>
+                </div>
+
+                <!-- Centered Input Pill Container -->
+                <div class="centered-input-wrapper">
+                  <div class="pill-input-box" id="welcome-input-box">
+                    <button class="attach-clip-btn spring-btn" id="welcome-attach-btn" title="Attach knowledge file or document">
+                      <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                    </button>
+
+                    <!-- faster-whisper Offline Speech-to-Text Microphone Button -->
+                    <button class="voice-mic-btn spring-btn" id="welcome-mic-btn" title="Speak to Transcribe (faster-whisper Offline • Ctrl + Win)">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    </button>
+
+                    <div class="input-field-wrapper">
+                      <div class="ghost-text-overlay" id="welcome-ghost-overlay" aria-hidden="true"><span class="ghost-mirror-text" id="welcome-ghost-mirror"></span><span class="ghost-suggestion" id="welcome-ghost-suggestion"></span></div>
+                      <textarea 
+                        class="pill-input-field" 
+                        id="welcome-input-field" 
+                        rows="1"
+                        placeholder="Ask follow up question, speak or command desktop..." 
+                        autocomplete="off"></textarea>
+                      <div class="ghost-autocomplete-hint" id="welcome-ghost-hint" style="display: none;"><span class="kbd-key">Tab</span> or <span class="kbd-key">→</span> to accept</div>
+                    </div>
+
+                    <!-- Citation Switch & Send Arrow -->
+                    <div class="input-right-cluster">
+                      <label class="citation-toggle-label" id="welcome-citation-label" title="Citation Mode: When ON, the AI finds and displays source reference cards above answers. When OFF, answers directly.">
+                        <span class="citation-toggle-track active" id="welcome-citation-track">
+                          <span class="citation-toggle-thumb"></span>
+                        </span>
+                        <span class="citation-text">Citation</span>
+                        <span class="citation-info-icon" title="Citations: Searches local knowledge and attaches source reference cards">ⓘ</span>
+                      </label>
+
+                      <button class="circle-send-btn spring-btn" id="welcome-send-btn" title="Send message (Enter)" aria-label="Send">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Attached File Pill Preview (if any) -->
+                <div class="attached-files-bar" id="attached-files-bar" style="display: none;"></div>
+
+                <!-- WORK MODE AUTOMATION HUB (Shown when Work Mode is active) -->
+                <div class="work-mode-panel" id="work-mode-panel" style="display: none;">
+                  <div class="work-panel-header">
+                    <div class="work-badge"><span class="work-icon-pulse">⚡</span> WORK MODE ACTIVE</div>
+                    <span class="work-engine-tag">faster-whisper • Brave Browser • Desktop Automation</span>
+                  </div>
+
+                  <div class="work-cards-grid">
+                    <!-- Card 1: WhatsApp Desktop -->
+                    <div class="work-card" id="card-whatsapp">
+                      <div class="work-card-top">
+                        <span class="work-card-icon wa-icon">💬</span>
+                        <div class="work-card-meta">
+                          <h4>WhatsApp Desktop</h4>
+                          <p>Focus app &amp; summarize active chats</p>
+                        </div>
+                      </div>
+                      <div class="work-card-actions">
+                        <button class="work-trigger-btn spring-btn" id="btn-wa-summary" data-action="whatsapp_summary">
+                          <span>Run Summary</span>
+                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Card 2: Open Browser Tabs & Windows -->
+                    <div class="work-card" id="card-browser-tabs">
+                      <div class="work-card-top">
+                        <span class="work-card-icon browser-icon">🌐</span>
+                        <div class="work-card-meta">
+                          <h4>Active Browser Tabs</h4>
+                          <p>Inspect Brave Browser open tabs &amp; pages</p>
+                        </div>
+                      </div>
+                      <div class="work-card-actions">
+                        <button class="work-trigger-btn spring-btn" id="btn-browser-tabs" data-action="check_browser_tabs">
+                          <span>Check Tabs</span>
+                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Card 3: YouTube Subscriptions -->
+                    <div class="work-card" id="card-youtube">
+                      <div class="work-card-top">
+                        <span class="work-card-icon yt-icon">▶️</span>
+                        <div class="work-card-meta">
+                          <h4>YouTube Subscriptions</h4>
+                          <p>Open feed in Brave Browser</p>
+                        </div>
+                      </div>
+                      <div class="work-card-actions">
+                        <button class="work-trigger-btn spring-btn" id="btn-youtube-subs" data-action="open_youtube_subscriptions">
+                          <span>Open Feed</span>
+                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Card 4: Media Playback Controller -->
+                    <div class="work-card media-card" id="card-media">
+                      <div class="work-card-top">
+                        <span class="work-card-icon media-icon">🎵</span>
+                        <div class="work-card-meta">
+                          <h4>System Media Control</h4>
+                          <p>Global OS audio &amp; playback commands</p>
+                        </div>
+                      </div>
+                      <div class="media-controls-bar">
+                        <button class="media-cmd-btn spring-btn" data-media="prev" title="Previous Track">⏮</button>
+                        <button class="media-cmd-btn primary spring-btn" data-media="play_pause" title="Play / Pause">⏯</button>
+                        <button class="media-cmd-btn spring-btn" data-media="next" title="Next Track">⏭</button>
+                        <button class="media-cmd-btn spring-btn" data-media="volume_down" title="Volume Down">🔉</button>
+                        <button class="media-cmd-btn spring-btn" data-media="volume_up" title="Volume Up">🔊</button>
+                        <button class="media-cmd-btn spring-btn" data-media="mute" title="Toggle Mute">🔇</button>
+                      </div>
+                    </div>
+
+                    <!-- Card 5: faster-whisper Audio Transcriber -->
+                    <div class="work-card whisper-card" id="card-whisper">
+                      <div class="work-card-top">
+                        <span class="work-card-icon whisper-icon">🎙️</span>
+                        <div class="work-card-meta">
+                          <h4>faster-whisper Audio Transcriber</h4>
+                          <p>Transcribe songs &amp; voice offline</p>
+                        </div>
+                      </div>
+                      <div class="work-card-actions">
+                        <input type="file" id="whisper-audio-file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.flac" style="display: none;">
+                        <button class="work-trigger-btn spring-btn" id="btn-whisper-transcribe" data-action="transcribe_audio">
+                          <span>Transcribe Audio File</span>
+                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- VIEW 2: ACTIVE CONVERSATION THREAD (Shown when chatting) -->
+            <section class="conversation-thread" id="conversation-thread" style="display: none;">
+              <!-- Interactive Subtle Background Ambient Gradient Flow -->
+              <div class="ambient-gradient-layer"></div>
+
+              <div class="messages-scroll-area" id="messages-scroll-area">
+                
+                <!-- Dynamic Chat Feed injected by app.js -->
+                <div class="thread-feed" id="thread-feed"></div>
+
+                <div id="messages-anchor"></div>
+              </div>
+
+              <!-- Fixed Bottom Pill Input Bar -->
+              <div class="bottom-input-container">
+                <!-- Attached Files preview in chat view -->
+                <div class="attached-files-bar" id="bottom-attached-files-bar" style="display: none;"></div>
+
+                <div class="pill-input-box" id="bottom-input-box">
+                  <button class="attach-clip-btn spring-btn" id="bottom-attach-btn" title="Attach file or document">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  </button>
+
+                  <!-- faster-whisper Offline Speech-to-Text Microphone Button -->
+                  <button class="voice-mic-btn spring-btn" id="bottom-mic-btn" title="Speak to Transcribe (faster-whisper Offline • Ctrl + Win)">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                  </button>
+
+                  <div class="input-field-wrapper">
+                    <div class="ghost-text-overlay" id="bottom-ghost-overlay" aria-hidden="true"><span class="ghost-mirror-text" id="bottom-ghost-mirror"></span><span class="ghost-suggestion" id="bottom-ghost-suggestion"></span></div>
+                    <textarea 
+                      class="pill-input-field" 
+                      id="bottom-input-field" 
+                      rows="1"
+                      placeholder="Ask follow up question" 
+                      autocomplete="off"></textarea>
+                    <div class="ghost-autocomplete-hint" id="bottom-ghost-hint" style="display: none;"><span class="kbd-key">Tab</span> or <span class="kbd-key">→</span> to accept</div>
+                  </div>
+
+                  <div class="input-right-cluster">
+                    <label class="citation-toggle-label" id="bottom-citation-label" title="Citation Mode: When ON, the AI finds and displays source reference cards above answers. When OFF, answers directly.">
+                      <span class="citation-toggle-track active" id="bottom-citation-track">
+                        <span class="citation-toggle-thumb"></span>
+                      </span>
+                      <span class="citation-text">Citation</span>
+                      <span class="citation-info-icon" title="Citations: Searches local knowledge and attaches source reference cards">ⓘ</span>
+                    </label>
+
+                    <button class="circle-send-btn spring-btn" id="bottom-send-btn" title="Send message" aria-label="Send">
+                      <svg class="send-arrow-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                      <svg class="stop-square-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="display: none;"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Generation Telemetry Speed Badge & Unified Mode Token Tracker -->
+                <div class="stream-telemetry-badge" id="stream-telemetry-badge" style="display: none;" title="Unified token telemetry. Click to open 3D Token Skyline">
+                  <span class="pulse-dot"></span>
+                  <span id="telemetry-model">qwen2.5-coder:3b</span>
+                  <span class="sep">•</span>
+                  <span id="telemetry-tps">0.0 tps</span>
+                  <span class="sep">•</span>
+                  <span id="telemetry-tokens">0 tokens</span>
+                  <span class="sep">•</span>
+                  <span class="telemetry-mode-tag" id="telemetry-mode-tag">Chat Mode</span>
+                </div>
+              </div>
+            </section>
+
+          </main>
+
+          <!-- ==================== RIGHT SIDEBAR WIDGETS ==================== -->
+          <aside class="right-sidebar" id="right-sidebar" aria-label="Thread Context and Tools">
+            
+            <!-- WIDGET 1: Sources / Knowledge Upload -->
+            <div class="sidebar-card sources-card">
+              <h3 class="card-title">Sources</h3>
+              
+              <div class="sources-upload-area" id="sources-upload-dropzone">
+                <div class="upload-art-wireframe">
+                  <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="#9ca3af" stroke-width="1.8">
+                    <rect x="8" y="10" width="32" height="28" rx="4" stroke-dasharray="3 3"/>
+                    <rect x="14" y="6" width="20" height="8" rx="2"/>
+                    <path d="M24 20v10M20 24l4-4 4 4"/>
+                  </svg>
+                </div>
+                <p class="upload-lead-text">Add from connected knowledge or upload to thread.</p>
+                
+                <div class="upload-buttons-row">
+                  <button class="upload-action-btn spring-btn" id="upload-file-btn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                    <span>Upload file</span>
+                  </button>
+
+                  <button class="upload-action-btn spring-btn" id="upload-media-btn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span>Upload media</span>
+                  </button>
+                </div>
+
+                <a href="#browse" class="browse-link" id="browse-existing-link">@ Browse existing collections</a>
+                <input type="file" id="hidden-file-input" multiple style="display: none;" accept="image/*,.pdf,.doc,.docx,.txt,.csv,.json,.md,.png,.jpg,.jpeg,.webp">
+              </div>
+            </div>
+
+            <!-- WIDGET 2: Suggested tasks -->
+            <div class="sidebar-card suggested-tasks-card">
+              <h3 class="card-title">Suggested tasks</h3>
+              
+              <div class="suggested-tasks-list" id="suggested-tasks-list">
+                <button class="task-chip-btn spring-btn" data-task="Give me a comprehensive, day-by-day travel itinerary with timing and local food recommendations.">
+                  Give me itinerary
+                </button>
+                <button class="task-chip-btn spring-btn" data-task="Explain the best public transportation routes, train stations, buses, and ride-hailing options.">
+                  Explain me the public transportation route
+                </button>
+                <button class="task-chip-btn spring-btn" data-task="Plan the holiday from a financial stand point including budget breakdown, hotels, and attractions.">
+                  Plan the holiday from financial stand point
+                </button>
+              </div>
+            </div>
+
+            <!-- WIDGET 3: Suggested questions -->
+            <div class="sidebar-card suggested-questions-card">
+              <h3 class="card-title">Suggested questions</h3>
+              
+              <div class="suggested-questions-list" id="suggested-questions-list">
+                <button class="question-chip-btn spring-btn" data-question="Is the traffic bad between the main attractions and downtown?">
+                  Is the traffic bad?
+                </button>
+                <button class="question-chip-btn spring-btn" data-question="What days and hours are the major attractions open?">
+                  What days are they open?
+                </button>
+                <button class="question-chip-btn spring-btn" data-question="Is it suitable for someone who doesn't like crowds and prefers quiet scenery?">
+                  Is it suitable for me who doesn't like crowds?
+                </button>
+                <button class="question-chip-btn spring-btn" data-question="Are there clean toilets, prayer rooms, rest areas, and parking facilities available?">
+                  Are there toilets, prayer rooms, rest areas?
+                </button>
+              </div>
+            </div>
+
+          </aside>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== HISTORY DRAWER ==================== -->
+  <div class="drawer-backdrop" id="history-drawer-backdrop"></div>
+  <aside class="slide-drawer history-drawer" id="history-drawer" aria-label="Conversation History Drawer">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <h3>Thread History</h3>
+      </div>
+      <button class="drawer-close-btn spring-btn" id="close-history-drawer-btn" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-action-row">
+        <button class="black-new-thread-btn small-btn spring-btn" id="drawer-new-thread-btn">+ New Conversation</button>
+        <button class="text-danger-btn" id="clear-all-history-btn">Clear All</button>
+      </div>
+      <div class="threads-history-list" id="threads-history-list">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== 1. LOCAL & ONLINE MODELS LIBRARY MODAL ==================== -->
+  <dialog class="app-modal wide-modal" id="models-library-modal">
+    <div class="modal-card wide-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 15h.01M16 15h.01"/></svg>
+          <div>
+            <h3>Local &amp; Online AI Models Library</h3>
+            <p class="modal-subtitle">Browse popular Ollama AI models, check specifications, and download directly to your hardware.</p>
+          </div>
+        </div>
+        <button class="modal-close-btn spring-btn" id="close-models-modal-btn">✕</button>
+      </div>
+
+      <div class="modal-toolbar-bar">
+        <div class="modal-search-wrap">
+          <input type="text" id="models-search-input" placeholder="Search models by name, category, or parameter size (e.g. Llama, Coder, 7B)...">
+        </div>
+        <div class="models-filter-pills" id="models-filter-pills">
+          <button class="filter-pill active" data-filter="all">All Models (20)</button>
+          <button class="filter-pill" data-filter="installed">Installed Locally</button>
+          <button class="filter-pill" data-filter="coding">Code &amp; Dev</button>
+          <button class="filter-pill" data-filter="reasoning">Deep Reasoning</button>
+          <button class="filter-pill" data-filter="vision">Vision &amp; Multimodal</button>
+          <button class="filter-pill" data-filter="lightweight">Lightweight (&lt;4B)</button>
+        </div>
+      </div>
+
+      <div class="modal-body scrollable-modal-body">
+        <div class="models-grid" id="models-library-grid">
+          <!-- 20 models populated dynamically by app.js -->
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="modal-footer-hint">💡 Tip: Run <code>ollama pull &lt;model-name&gt;</code> in your command line or click any card's copy button.</span>
+        <button class="black-new-thread-btn spring-btn" id="close-models-footer-btn">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== 2. COLLECTIONS & KNOWLEDGE DOCUMENTS MODAL ==================== -->
+  <dialog class="app-modal wide-modal" id="collections-modal">
+    <div class="modal-card wide-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <div>
+            <h3>Collections &amp; Knowledge Documents</h3>
+            <p class="modal-subtitle">Organize documents, trip itineraries, and reference notes to ground your local AI conversations.</p>
+          </div>
+        </div>
+        <button class="modal-close-btn spring-btn" id="close-collections-modal-btn">✕</button>
+      </div>
+
+      <div class="modal-body scrollable-modal-body">
+        <div class="collections-actions-bar">
+          <button class="primary-pill-btn spring-btn" id="new-collection-btn">+ Create Collection</button>
+          <button class="modal-btn-outline spring-btn" id="upload-doc-to-collection-btn">📎 Upload Document</button>
+          <input type="file" id="collection-file-upload-input" multiple style="display: none;">
+        </div>
+
+        <div class="collections-grid" id="collections-grid">
+          <!-- Dynamically populated collections cards -->
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="black-new-thread-btn spring-btn" id="close-collections-footer-btn">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== 3. EXPORT & SHARE HUB MODAL ==================== -->
+  <dialog class="app-modal" id="share-hub-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <div>
+            <h3>Export &amp; Share Hub</h3>
+            <p class="modal-subtitle">Export conversations and share knowledge without cloud dependencies.</p>
+          </div>
+        </div>
+        <button class="modal-close-btn spring-btn" id="close-share-hub-btn">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="hub-info-banner">
+          <span class="hub-info-icon">ℹ️</span>
+          <p><strong>What does the Export &amp; Share Hub do?</strong> It packages your private local conversation threads into clean Markdown, structured JSON, or printable documents. Everything happens 100% locally on your machine with zero telemetry.</p>
+        </div>
+
+        <div class="share-options-grid">
+          <button class="share-option-card spring-btn" id="export-markdown-card">
+            <span class="option-card-icon">📄</span>
+            <strong>Export as Markdown (.md)</strong>
+            <small>Formatted notes with code blocks, timestamps &amp; headers</small>
+          </button>
+
+          <button class="share-option-card spring-btn" id="export-json-card">
+            <span class="option-card-icon">⚙️</span>
+            <strong>Export as JSON (.json)</strong>
+            <small>Raw structured messages for dataset backups or agents</small>
+          </button>
+
+          <button class="share-option-card spring-btn" id="copy-transcript-card">
+            <span class="option-card-icon">📋</span>
+            <strong>Copy Full Transcript</strong>
+            <small>Copy the entire conversation directly to clipboard</small>
+          </button>
+
+          <button class="share-option-card spring-btn" id="print-thread-card">
+            <span class="option-card-icon">🖨️</span>
+            <strong>Print / Save as PDF</strong>
+            <small>Clean formatted browser print layout</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="modal-btn-outline spring-btn" id="close-share-hub-footer-btn">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== 4. DEDICATED LAPTOP RAM & VRAM PERFORMANCE GUARD HUD ==================== -->
+  <dialog class="app-modal" id="ram-monitor-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <div>
+            <h3>Laptop RAM &amp; VRAM Performance Guard</h3>
+            <p class="modal-subtitle">Real-time hardware monitoring &amp; instant memory release.</p>
+          </div>
+        </div>
+        <button class="modal-close-btn spring-btn" id="close-ram-monitor-btn">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Live System RAM Progress Bar -->
+        <div class="ram-hud-card">
+          <div class="ram-hud-top">
+            <span class="hud-label">System Memory Occupancy</span>
+            <span class="hud-pct" id="hud-ram-pct">68%</span>
+          </div>
+          <div class="ram-progress-track">
+            <div class="ram-progress-fill" id="hud-ram-progress-fill" style="width: 68%;"></div>
+          </div>
+          <div class="ram-hud-stats-row">
+            <span>Used: <strong id="hud-used-gb">10.8 GB</strong></span>
+            <span>Free: <strong id="hud-free-gb">4.9 GB</strong></span>
+            <span>Total: <strong id="hud-total-gb">15.7 GB</strong></span>
+          </div>
+        </div>
+
+        <!-- Model RAM Impact Preview Card -->
+        <div class="ram-hud-card ram-impact-card" id="ram-impact-card">
+          <div class="ram-hud-top">
+            <div class="impact-title-cluster">
+              <span class="impact-sparkle">⚡</span>
+              <span class="hud-label">Model RAM Impact Preview</span>
+            </div>
+            <span class="impact-model-name" id="impact-model-name">SmolLM2-135M</span>
+          </div>
+
+          <div class="impact-preview-body">
+            <div class="impact-stat-pills">
+              <span class="impact-pill" id="impact-footprint-badge">Footprint: <strong id="impact-footprint-val">~300 MB</strong></span>
+              <span class="impact-pill" id="impact-projected-badge">Projected: <strong id="impact-projected-pct">70%</strong></span>
+              <span class="impact-status-tag safe" id="impact-threshold-tag">✓ Safe (&lt; 80% limit)</span>
+            </div>
+
+            <div class="impact-progress-container">
+              <div class="impact-progress-track">
+                <div class="impact-fill-current" id="impact-fill-current" style="width: 68%;" title="Current system RAM"></div>
+                <div class="impact-fill-projected" id="impact-fill-projected" style="width: 70%;" title="Projected with model loaded"></div>
+                <div class="threshold-80-marker" title="80% Hardware Warning Threshold">
+                  <span class="marker-line"></span>
+                  <span class="marker-label">80% limit</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="impact-explain-text" id="impact-explain-text">
+              Estimated hardware RAM allocation for this model. Leaves ample memory headroom for OS multitasking.
+            </p>
+          </div>
+        </div>
+
+        <!-- Resident Models in RAM -->
+        <div class="resident-models-section">
+          <div class="section-title-wrap">
+            <strong>Active Models Sitting in Memory</strong>
+            <span class="live-dot-pulse">● Live</span>
+          </div>
+          <div class="resident-models-list" id="resident-models-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <div class="hud-action-box">
+          <p class="hud-hint">⚡ Ollama keeps models resident in RAM for instant follow-ups. Click below to immediately eject and reclaim your laptop's memory.</p>
+          <button class="danger-pill-btn spring-btn" id="hud-eject-all-btn">⏻ Eject All Models &amp; Flush Memory</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="modal-btn-outline spring-btn" id="close-ram-monitor-footer-btn">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== 5. SETTINGS & PREFERENCES MODAL ==================== -->
+  <dialog class="app-modal settings-modal" id="settings-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <div>
+            <h3>System Settings &amp; Preferences</h3>
+            <p class="modal-subtitle">Configure host connection and generation parameters.</p>
+          </div>
+        </div>
+        <button class="modal-close-btn spring-btn" id="close-settings-modal-btn">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- OpenRouter API Key Configuration -->
+        <div class="settings-group" id="settings-openrouter-group">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <label class="group-label" for="setting-openrouter-key">OpenRouter API Key (Cloud Intelligence Bridge)</label>
+            <span class="openrouter-badge" id="openrouter-status-badge" style="font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.1); color: #059669; font-weight: 600;">Checking...</span>
+          </div>
+          <div class="input-with-btn">
+            <input type="password" id="setting-openrouter-key" class="standard-input" placeholder="sk-or-v1-..." autocomplete="off">
+            <button type="button" class="modal-btn-outline spring-btn" id="toggle-key-visibility-btn" title="Show / Hide Key" style="padding: 0 12px;">👁️</button>
+            <button type="button" class="black-new-thread-btn small-btn spring-btn" id="save-openrouter-key-btn">Save Key</button>
+          </div>
+          <span class="field-hint" style="font-size: 11.5px; color: #6b7280; line-height: 1.4;">
+            Powers all 20+ AI models seamlessly without requiring local GPU/RAM. Saved securely in your project's <code>.env</code> file (<code>OPENROUTER_API_KEY</code>).
+          </span>
+        </div>
+
+        <!-- AI Execution Provider -->
+        <div class="settings-group" id="settings-provider-group">
+          <label class="group-label">AI Execution Provider</label>
+          <div class="host-radio-cards">
+            <label class="radio-card active" id="radio-provider-auto">
+              <input type="radio" name="aiProvider" value="auto" checked>
+              <div class="radio-card-content">
+                <strong>Smart Auto-Detect (Recommended)</strong>
+                <span>Uses local Ollama if online &amp; model installed; automatically calls OpenRouter API otherwise</span>
+              </div>
+            </label>
+            <label class="radio-card" id="radio-provider-openrouter">
+              <input type="radio" name="aiProvider" value="openrouter">
+              <div class="radio-card-content">
+                <strong>OpenRouter Cloud Only</strong>
+                <span>Directly route all AI queries to OpenRouter API (preserves maximum laptop battery &amp; RAM)</span>
+              </div>
+            </label>
+            <label class="radio-card" id="radio-provider-ollama">
+              <input type="radio" name="aiProvider" value="ollama">
+              <div class="radio-card-content">
+                <strong>Local Ollama Only</strong>
+                <span>Strictly 100% offline hardware execution via local Ollama daemon</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- User Display Name -->
+        <div class="settings-group">
+          <label class="group-label" for="setting-user-name">User Display Name</label>
+          <input type="text" id="setting-user-name" class="standard-input" value="Ajay" placeholder="Enter your name">
+        </div>
+
+        <!-- Host Selection -->
+        <div class="settings-group">
+          <label class="group-label">Connection Host Mode</label>
+          <div class="host-radio-cards">
+            <label class="radio-card active" id="radio-localhost">
+              <input type="radio" name="hostMode" value="localhost" checked>
+              <div class="radio-card-content">
+                <strong>Localhost Server (3300)</strong>
+                <span>Node proxy with full telemetry, SSE streaming &amp; RAM Guard</span>
+              </div>
+            </label>
+            <label class="radio-card" id="radio-direct">
+              <input type="radio" name="hostMode" value="direct">
+              <div class="radio-card-content">
+                <strong>Direct Ollama (11434)</strong>
+                <span>Direct client connection to local Ollama daemon</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Temperature Slider -->
+        <div class="settings-group">
+          <div class="label-with-value">
+            <label for="temp-range">Creativity (Temperature)</label>
+            <span class="val-badge" id="temp-val-display">0.70</span>
+          </div>
+          <input type="range" id="temp-range" min="0.0" max="1.5" step="0.05" value="0.7">
+        </div>
+
+        <!-- Audio Sound FX Toggle -->
+        <div class="settings-group">
+          <div class="label-with-value">
+            <label>UI Sound FX (Click &amp; Typing Feedback)</label>
+            <input type="checkbox" id="setting-sound-toggle" checked>
+          </div>
+        </div>
+
+        <!-- Appearance & Theme Section -->
+        <div class="settings-group" id="settings-appearance-group">
+          <label class="group-label">Appearance</label>
+          <div class="settings-theme-row">
+            <div class="theme-info-text">
+              <strong>Dark Mode Theme</strong>
+              <span>Toggle between Luminous Neo-Grotesque Light and Slate OLED Dark interface</span>
+            </div>
+            <button class="theme-switch-pill spring-btn" id="settings-theme-toggle-btn" type="button" role="switch" aria-checked="false" title="Switch between Dark and Light mode">
+              <span class="switch-ball">☀️</span>
+              <span class="switch-txt" id="settings-theme-status-text">Light Mode</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Local Smart Prompting via SmolLM2-135M -->
+        <div class="settings-group" id="settings-smart-prompt-group">
+          <label class="group-label">Smart Prompting (Local SmolLM2-135M)</label>
+          <div class="settings-toggle-row">
+            <div class="toggle-info-text">
+              <strong>Enable Smart Prompt Autocomplete (Local SmolLM2-135M)</strong>
+              <span>Generates real-time debounced inline ghost suggestions as you type using local SmolLM2:135M (~300 MB). Press Tab or → to accept.</span>
+            </div>
+            <label class="switch-checkbox-wrap" for="setting-smart-prompt-toggle">
+              <input type="checkbox" id="setting-smart-prompt-toggle" checked>
+              <span class="switch-checkbox-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Keyboard Shortcuts & Reference -->
+        <div class="settings-group" id="settings-shortcuts-group">
+          <label class="group-label">Keyboard Shortcuts &amp; Reference</label>
+          <div class="shortcuts-reference-card">
+            <table class="shortcuts-table" aria-label="Keyboard Shortcuts Cheatsheet">
+              <thead>
+                <tr>
+                  <th>Key Combination</th>
+                  <th>Designated Action &amp; Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="key-badge"><kbd>Ctrl</kbd> + <kbd>P</kbd></span></td>
+                  <td>Initialize a new conversation thread / autofocus primary prompt textarea</td>
+                </tr>
+                <tr>
+                  <td><span class="key-badge"><kbd>Ctrl</kbd> + <kbd>U</kbd></span></td>
+                  <td>Toggle open/close the existing Settings panel or modal</td>
+                </tr>
+                <tr>
+                  <td><span class="key-badge"><kbd>Ctrl</kbd> + <kbd>C</kbd></span></td>
+                  <td>Copy text content of latest assistant response (preserves highlighted text if selected)</td>
+                </tr>
+                <tr>
+                  <td><span class="key-badge"><kbd>Tab</kbd> / <kbd>→</kbd></span></td>
+                  <td>Accept inline Smart Prompt autocomplete prediction</td>
+                </tr>
+                <tr>
+                  <td><span class="key-badge"><kbd>Esc</kbd></span></td>
+                  <td>Dismiss autocomplete ghost suggestion / Close active modal</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="modal-btn-outline spring-btn" id="settings-cancel-btn">Cancel</button>
+        <button class="black-new-thread-btn spring-btn" id="settings-save-btn">Save Changes</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== 6. USER PROFILE & AVATAR MODAL ==================== -->
+  <dialog class="app-modal" id="profile-avatar-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span style="font-size: 18px;">👤</span>
+          <div>
+            <h3>Profile &amp; Avatar Picture</h3>
+            <p class="modal-subtitle">Customize your photo and name displayed across the studio.</p>
+          </div>
+        </div>
+        <button class="modal-close-btn spring-btn" id="close-avatar-modal-btn">✕</button>
+      </div>
+
+      <div class="modal-body profile-avatar-body">
+        <div class="avatar-preview-box">
+          <div class="avatar-large-circle">
+            <img src="avatar.jpg" alt="Preview Avatar" id="modal-avatar-preview">
+          </div>
+          <div class="avatar-user-info">
+            <strong id="modal-avatar-name">Ajay</strong>
+            <span>Local Host Administrator</span>
+          </div>
+        </div>
+
+        <div class="upload-avatar-controls">
+          <label for="avatar-file-input" class="upload-avatar-label-btn spring-btn">
+            📁 Choose New Photo from Computer
+          </label>
+          <input type="file" id="avatar-file-input" accept="image/*" style="display: none;">
+          <button class="modal-btn-outline spring-btn" id="reset-default-avatar-btn">Reset to Default</button>
+        </div>
+
+        <div class="avatar-presets-strip">
+          <span class="presets-label">Or choose an avatar style:</span>
+          <div class="presets-row">
+            <button class="preset-avatar-btn active" data-src="avatar.jpg">
+              <img src="avatar.jpg" alt="Preset 1">
+            </button>
+            <button class="preset-avatar-btn" data-preset="gradient-1">
+              <div class="preset-grad grad-1">AJ</div>
+            </button>
+            <button class="preset-avatar-btn" data-preset="gradient-2">
+              <div class="preset-grad grad-2">✦</div>
+            </button>
+            <button class="preset-avatar-btn" data-preset="gradient-3">
+              <div class="preset-grad grad-3">⚡</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="modal-btn-outline spring-btn" id="cancel-avatar-btn">Close</button>
+        <button class="black-new-thread-btn spring-btn" id="save-avatar-btn">Save Profile</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== 7. INVITE & LOCAL LAN SHARING MODAL ==================== -->
+  <dialog class="app-modal" id="invite-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+          <div>
+            <h3>Invite &amp; Collaborate</h3>
+            <p class="modal-subtitle">Share your offline LLM server with teammates on your local network.</p>
+          </div>
+        </div>
+        <button class="modal-close-btn spring-btn" id="close-invite-modal-btn">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="invite-section-box">
+          <label class="group-label">Localhost / LAN Connection Link</label>
+          <div class="input-with-btn">
+            <input type="text" id="invite-lan-link" class="standard-input" value="http://localhost:3300" readonly>
+            <button class="modal-btn-outline spring-btn" id="copy-lan-link-btn">Copy Link</button>
+          </div>
+          <span class="field-hint">Anyone on your local Wi-Fi or laptop network can open this link to chat with your local models.</span>
+        </div>
+
+        <div class="invite-section-box">
+          <label class="group-label" for="invite-email-input">Invite Collaborator via Email</label>
+          <div class="input-with-btn">
+            <input type="email" id="invite-email-input" class="standard-input" placeholder="colleague@example.com">
+            <button class="black-new-thread-btn small-btn spring-btn" id="send-invite-email-btn">Send Invite</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="modal-btn-outline spring-btn" id="close-invite-footer-btn">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== 8. SEARCH IN THREAD MODAL ==================== -->
+  <dialog class="app-modal" id="search-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <h3>Search Messages in Thread</h3>
+        </div>
+        <button class="modal-close-btn spring-btn" id="close-search-modal-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="thread-search-input" class="standard-input" placeholder="Type keywords to filter messages...">
+        <div class="search-results-list" id="search-results-list">
+          <p class="empty-hint">Type a keyword above to find matching messages.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== 9. TOKEN USAGE & 3D SKYLINE ANIMATION MODAL ==================== -->
+  <dialog class="app-modal wide-modal token-skyline-modal" id="token-skyline-modal">
+    <div class="modal-card wide-card token-skyline-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <div>
+            <h3>Token Usage &amp; Activity Skyline</h3>
+            <p class="modal-subtitle">Interactive 2D heat map &amp; 3D isometric skyline of local tokens generated over time.</p>
+          </div>
+        </div>
+        <div class="modal-header-actions" style="display: flex; align-items: center; gap: 12px;">
+          <!-- 2D / 3D Toggle Switch (from contribution-skyline) -->
+          <div class="skyline-view-toggle-wrap">
+            <span class="skyline-toggle-indicator" id="skyline-toggle-indicator"></span>
+            <button type="button" class="skyline-toggle-btn" id="skyline-btn-2d" title="Flat 2D Heat Map">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1"/><rect x="9" y="9" width="5.5" height="5.5" rx="1"/></svg>
+              <span>2D</span>
+            </button>
+            <button type="button" class="skyline-toggle-btn active" id="skyline-btn-3d" title="3D Isometric Skyline">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.2 14.2 4.6v6.8L8 14.8 1.8 11.4V4.6Z"/><path d="M1.8 4.6 8 8l6.2-3.4M8 8v6.8"/></svg>
+              <span>3D</span>
+            </button>
+          </div>
+          <button class="modal-close-btn spring-btn" id="close-token-skyline-btn">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body scrollable-modal-body skyline-modal-body">
+        <!-- 5 Stats Summary Row (Total, Busiest, Present Day, Longest Streak, Current Streak) -->
+        <div class="skyline-stats-strip" id="skyline-stats-strip">
+          <div class="skyline-stat-card" id="card-stat-total" tabindex="0">
+            <span class="stat-card-label">Total Tokens Used</span>
+            <div class="stat-card-val-row">
+              <span class="stat-card-val" id="skyline-stat-total">0</span>
+              <span class="stat-card-unit">tokens</span>
+            </div>
+            <span class="stat-card-sub" id="skyline-stat-range">Oct 1, 2026 — Present</span>
+          </div>
+
+          <div class="skyline-stat-card" id="card-stat-busiest" tabindex="0">
+            <span class="stat-card-label">Busiest Day</span>
+            <div class="stat-card-val-row">
+              <span class="stat-card-val" id="skyline-stat-busiest">7,000</span>
+              <span class="stat-card-unit">tokens</span>
+            </div>
+            <span class="stat-card-sub" id="skyline-stat-busiest-date">Oct 8, 2026</span>
+          </div>
+
+          <div class="skyline-stat-card" id="card-stat-present" tabindex="0">
+            <span class="stat-card-label">Present Day Usage</span>
+            <div class="stat-card-val-row">
+              <span class="stat-card-val" id="skyline-stat-present">0</span>
+              <span class="stat-card-unit">tokens</span>
+            </div>
+            <span class="stat-card-sub" id="skyline-stat-present-date">Today</span>
+          </div>
+
+          <div class="skyline-stat-card" id="card-stat-longest" tabindex="0">
+            <span class="stat-card-label">Longest Streak</span>
+            <div class="stat-card-val-row">
+              <span class="stat-card-val" id="skyline-stat-longest">0</span>
+              <span class="stat-card-unit">days</span>
+            </div>
+            <span class="stat-card-sub" id="skyline-stat-longest-range">Starting Oct 1, 2026</span>
+          </div>
+
+          <div class="skyline-stat-card" id="card-stat-current" tabindex="0">
+            <span class="stat-card-label">Current Streak</span>
+            <div class="stat-card-val-row">
+              <span class="stat-card-val" id="skyline-stat-current">0</span>
+              <span class="stat-card-unit">days</span>
+            </div>
+            <span class="stat-card-sub" id="skyline-stat-current-sub">Active session</span>
+          </div>
+        </div>
+
+        <!-- Unified Dual-Mode Token Interlink Breakdown Strip -->
+        <div class="skyline-mode-breakdown-strip">
+          <div class="breakdown-chips-row">
+            <span class="breakdown-chip chat"><span class="chip-dot chat-dot"></span> Chat Mode: <strong id="skyline-chat-tokens">0</strong> tokens</span>
+            <span class="breakdown-chip work"><span class="chip-dot work-dot"></span> Work Mode: <strong id="skyline-work-tokens">0</strong> tokens</span>
+            <span class="breakdown-chip total"><span class="chip-dot total-dot"></span> Unified Total: <strong id="skyline-unified-total">0</strong> tokens</span>
+          </div>
+          <span class="breakdown-hint">⚡ Chat conversation and Work automation tokens synchronize continuously in this single local ledger.</span>
+        </div>
+
+        <!-- Canvas Stage Area -->
+        <div class="skyline-canvas-stage-wrap" id="skyline-stage-wrap">
+          <canvas id="skyline-canvas" class="skyline-canvas" tabindex="0"></canvas>
+          <div class="skyline-floating-tooltip" id="skyline-tooltip" style="display: none;">
+            <strong id="skyline-tooltip-count">0 tokens</strong>
+            <span id="skyline-tooltip-date">on Oct 12, 2026</span>
+            <div class="skyline-tooltip-arrow"></div>
+          </div>
+        </div>
+
+        <!-- Legend and Interaction hint with scroll controls -->
+        <div class="skyline-bottom-row">
+          <div class="skyline-interaction-hint" id="skyline-hint">
+            Scroll horizontally with mouse wheel or drag • Hover blocks for tokens
+          </div>
+          <div class="skyline-scroll-nav-controls" id="skyline-scroll-controls">
+            <button type="button" class="skyline-scroll-btn" id="skyline-scroll-start" title="Scroll to October 1, 2026">◀ Oct 2026</button>
+            <button type="button" class="skyline-scroll-btn" id="skyline-scroll-today" title="Scroll to Today (Oct 12, 2026)">🎯 Today</button>
+            <button type="button" class="skyline-scroll-btn" id="skyline-scroll-end" title="Scroll forward into future weeks">2027 ▶</button>
+          </div>
+          <div class="skyline-legend-row" id="skyline-legend">
+            <span style="font-size: 11px; color: #6b7280;">Less</span>
+            <div class="legend-swatches-strip" id="legend-swatches">
+              <button class="legend-swatch" data-level="0" style="background:#ebedf0;" title="No tokens"></button>
+              <button class="legend-swatch" data-level="1" style="background:#c6e48b;" title="Light usage"></button>
+              <button class="legend-swatch" data-level="2" style="background:#7bc96f;" title="Moderate usage"></button>
+              <button class="legend-swatch" data-level="3" style="background:#239a3b;" title="Heavy usage"></button>
+              <button class="legend-swatch" data-level="4" style="background:#196127;" title="Heaviest usage"></button>
+            </div>
+            <span style="font-size: 11px; color: #6b7280;">More</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="modal-footer-hint">⚡ Real tokens generated in this studio are automatically recorded to your local hardware history.</span>
+        <button class="black-new-thread-btn spring-btn" id="close-token-skyline-footer-btn">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== RAM USAGE ALERT FLOATING PILL ==================== -->
+  <aside class="floating-ram-alert" id="floating-ram-alert" style="display: none;" role="alert">
+    <div class="alert-content">
+      <span class="alert-icon">⚠️</span>
+      <div class="alert-text">
+        <strong>High Memory Warning (<span id="alert-ram-pct">82%</span>)</strong>
+        <span>Local model is consuming high laptop RAM.</span>
+      </div>
+      <button class="alert-eject-btn spring-btn" id="alert-eject-btn">Eject RAM</button>
+      <button class="alert-close-btn spring-btn" id="alert-dismiss-btn">✕</button>
+    </div>
+  </aside>
+
+  <!-- Thinking Orbs Animation Engine -->
+  <script src="thinking-orbs.js"></script>
+  <!-- Audio feedback & Controller logic -->
+  <script src="app.js"></script>
+</body>
+</html>

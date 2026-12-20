@@ -63,7 +63,7 @@ For high-speed responses across all 20+ AI models without requiring high GPU/VRA
 ### Method 1: The `.env` File (Recommended for Security)
 Open or create the `.env` file in the project root:
 ```
-C:\Users\ajays\.gemini\antigravity-ide\scratch\local-ai-studio\.env
+<project-folder>\.env
 ```
 Paste your OpenRouter API key:
 ```env

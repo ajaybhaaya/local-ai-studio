@@ -1,6 +1,6 @@
 $ollamaPaths = @(
     "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe",
-    "C:\Users\ajays\AppData\Local\Programs\Ollama\ollama.exe",
+    "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe",
     "C:\Program Files\Ollama\ollama.exe"
 )
 
